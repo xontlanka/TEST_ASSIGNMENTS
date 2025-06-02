@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="XONT.VENTURA.STMNT02.Global" Language="C#" %>
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="XONT.VENTURA.SOMNT24.Global" Language="C#" %>

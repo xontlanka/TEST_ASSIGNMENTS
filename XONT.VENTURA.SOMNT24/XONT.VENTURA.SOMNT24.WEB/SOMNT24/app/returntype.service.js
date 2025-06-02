@@ -15,7 +15,7 @@ require("rxjs/add/operator/catch");
 var Rx_1 = require("rxjs/Rx");
 var Subject_1 = require("rxjs/Subject");
 var http_1 = require("@angular/http");
-var ReturnTypeService = (function () {
+var ReturnTypeService = /** @class */ (function () {
     function ReturnTypeService(http, commonService, datetimeService) {
         this.http = http;
         this.commonService = commonService;
@@ -93,11 +93,11 @@ var ReturnTypeService = (function () {
             .map(function (response) { return response.json(); })
             .catch(function (error) { return _this.handleError(error); });
     };
+    ReturnTypeService = __decorate([
+        core_1.Injectable(),
+        __metadata("design:paramtypes", [http_1.Http, xont_ventura_services_1.CommonService, xont_ventura_services_1.DatetimeService])
+    ], ReturnTypeService);
     return ReturnTypeService;
 }());
-ReturnTypeService = __decorate([
-    core_1.Injectable(),
-    __metadata("design:paramtypes", [http_1.Http, xont_ventura_services_1.CommonService, xont_ventura_services_1.DatetimeService])
-], ReturnTypeService);
 exports.ReturnTypeService = ReturnTypeService;
 //# sourceMappingURL=returntype.service.js.map

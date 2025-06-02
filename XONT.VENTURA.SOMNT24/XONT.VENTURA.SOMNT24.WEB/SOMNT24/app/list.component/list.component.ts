@@ -53,13 +53,56 @@ export class ListComponent  {
             );
     }
 
-    ngOnInit(): void {
+    //v3002	remove
+    //ngOnInit(): void {
 
-        if (localStorage.getItem('SOMNT24_SelectionCriteria') != null) {
-            this.selectionCriteria = JSON.parse(localStorage.getItem('SOMNT24_SelectionCriteria'));
+    //    if (localStorage.getItem('SOMNT24_SelectionCriteria') != null) {
+    //        this.selectionCriteria = JSON.parse(localStorage.getItem('SOMNT24_SelectionCriteria'));
+    //    }
+    //    this.loadView();
+    //}
+
+    //v3002 add
+    ngAfterViewInit(): void {
+        const storedCriteria = localStorage.getItem('SOMNT24_SelectionCriteria');
+        console.log('Stored Criteria:', storedCriteria);
+
+        if (storedCriteria) {
+            try {
+                const parsedCriteria = JSON.parse(storedCriteria);
+                console.log('Parsed Criteria:', parsedCriteria);
+
+                if (!parsedCriteria) {
+                    throw new Error('Parsed selection criteria is null');
+                }
+                this.selectionCriteria = parsedCriteria;
+            } catch (e) {
+                console.warn('Failed to parse stored selection criteria.');
+                localStorage.removeItem('SOMNT24_SelectionCriteria');
+                this.setDefaultSelectionCriteria();
+            }
+        } else {
+            this.setDefaultSelectionCriteria();
         }
+
+        // Load the initial view AFTER ViewChild references are ready
         this.loadView();
-    }
+    }//v3002 add
+
+    //v3002	add
+    setDefaultSelectionCriteria(): void {
+        this.selectionCriteria = {
+            ModuleCode: '',
+            ModuleCodeDesc: '',
+            RetnType: '',
+            Description: '',
+            Status: true,
+            FirstRow: 0,
+            LastRow: 0,
+            Collapsed: true
+        };
+    } //v3002 ADD
+
 
     loadView(): void {
         this.list(true);
@@ -75,7 +118,8 @@ export class ListComponent  {
     }
 
     list(isInit: boolean): void{
-        
+
+
             this.gridLoader.init('SOMNT24');
             this.rowsOnPage = this.gridLoader.getPageSize();
 

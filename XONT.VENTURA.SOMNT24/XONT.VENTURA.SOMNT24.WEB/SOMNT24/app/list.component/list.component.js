@@ -15,7 +15,7 @@ var router_1 = require("@angular/router");
 var xont_ventura_services_1 = require("xont-ventura-services");
 var common_1 = require("@angular/common");
 var returntype_service_1 = require("../returntype.service");
-var ListComponent = (function () {
+var ListComponent = /** @class */ (function () {
     function ListComponent(http, location, commanService, returnTypeService, router, datetimeService) {
         var _this = this;
         this.http = http;
@@ -47,12 +47,51 @@ var ListComponent = (function () {
             _this.msgPrompt.show(error, 'SOMNT24');
         });
     }
-    ListComponent.prototype.ngOnInit = function () {
-        if (localStorage.getItem('SOMNT24_SelectionCriteria') != null) {
-            this.selectionCriteria = JSON.parse(localStorage.getItem('SOMNT24_SelectionCriteria'));
+    //v3002	remove
+    //ngOnInit(): void {
+    //    if (localStorage.getItem('SOMNT24_SelectionCriteria') != null) {
+    //        this.selectionCriteria = JSON.parse(localStorage.getItem('SOMNT24_SelectionCriteria'));
+    //    }
+    //    this.loadView();
+    //}
+    //v3002 add
+    ListComponent.prototype.ngAfterViewInit = function () {
+        var storedCriteria = localStorage.getItem('SOMNT24_SelectionCriteria');
+        console.log('Stored Criteria:', storedCriteria);
+        if (storedCriteria) {
+            try {
+                var parsedCriteria = JSON.parse(storedCriteria);
+                console.log('Parsed Criteria:', parsedCriteria);
+                if (!parsedCriteria) {
+                    throw new Error('Parsed selection criteria is null');
+                }
+                this.selectionCriteria = parsedCriteria;
+            }
+            catch (e) {
+                console.warn('Failed to parse stored selection criteria.');
+                localStorage.removeItem('SOMNT24_SelectionCriteria');
+                this.setDefaultSelectionCriteria();
+            }
         }
+        else {
+            this.setDefaultSelectionCriteria();
+        }
+        // Load the initial view AFTER ViewChild references are ready
         this.loadView();
-    };
+    }; //v3002 add
+    //v3002	add
+    ListComponent.prototype.setDefaultSelectionCriteria = function () {
+        this.selectionCriteria = {
+            ModuleCode: '',
+            ModuleCodeDesc: '',
+            RetnType: '',
+            Description: '',
+            Status: true,
+            FirstRow: 0,
+            LastRow: 0,
+            Collapsed: true
+        };
+    }; //v3002 ADD
     ListComponent.prototype.loadView = function () {
         this.list(true);
     };
@@ -98,27 +137,27 @@ var ListComponent = (function () {
     ListComponent.prototype.gridLoader_OnChange = function (data) {
         this.list(false);
     };
+    __decorate([
+        core_1.ViewChild('gridLoader'),
+        __metadata("design:type", Object)
+    ], ListComponent.prototype, "gridLoader", void 0);
+    __decorate([
+        core_1.ViewChild('msgPrompt'),
+        __metadata("design:type", Object)
+    ], ListComponent.prototype, "msgPrompt", void 0);
+    __decorate([
+        core_1.ViewChild('lpmtModule'),
+        __metadata("design:type", Object)
+    ], ListComponent.prototype, "lpmtModule", void 0);
+    ListComponent = __decorate([
+        core_1.Component({
+            selector: 'my-list',
+            templateUrl: './app/list.component/list.component.html',
+            providers: [returntype_service_1.ReturnTypeService]
+        }),
+        __metadata("design:paramtypes", [http_1.Http, common_1.Location, xont_ventura_services_1.CommonService, returntype_service_1.ReturnTypeService, router_1.Router, xont_ventura_services_1.DatetimeService])
+    ], ListComponent);
     return ListComponent;
 }());
-__decorate([
-    core_1.ViewChild('gridLoader'),
-    __metadata("design:type", Object)
-], ListComponent.prototype, "gridLoader", void 0);
-__decorate([
-    core_1.ViewChild('msgPrompt'),
-    __metadata("design:type", Object)
-], ListComponent.prototype, "msgPrompt", void 0);
-__decorate([
-    core_1.ViewChild('lpmtModule'),
-    __metadata("design:type", Object)
-], ListComponent.prototype, "lpmtModule", void 0);
-ListComponent = __decorate([
-    core_1.Component({
-        selector: 'my-list',
-        templateUrl: './app/list.component/list.component.html',
-        providers: [returntype_service_1.ReturnTypeService]
-    }),
-    __metadata("design:paramtypes", [http_1.Http, common_1.Location, xont_ventura_services_1.CommonService, returntype_service_1.ReturnTypeService, router_1.Router, xont_ventura_services_1.DatetimeService])
-], ListComponent);
 exports.ListComponent = ListComponent;
 //# sourceMappingURL=list.component.js.map

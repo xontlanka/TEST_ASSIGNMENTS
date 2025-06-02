@@ -33,6 +33,15 @@ namespace XONT.VENTURA.SOMNT24
             //Session["Main_BusinessUnitDetail"] = businessunit;
             /////to comment on publish
 
+            //Session["Theme"] = "Blue";
+            //Session["Main_Language"] = LanguageChange.Language.English;
+            //User _user = new User { UserName = "xontadmin", PowerUser = "1", BusinessUnit = "SJAP", UserLevelGroup = "USER" };
+            //Session["Main_UserName"] = "xontadmin";
+            //Session["Main_LoginUser"] = _user;
+            //Session["Main_BusinessUnit"] = "SJAP";
+
+            //BusinessUnit businessunit = new BusinessUnit { BusinessUnitName = "SJAP", AddressLine1 = "No55", AddressLine2 = "33", AddressLine3 = "Lane", AddressLine4 = "Lane" };
+            //Session["Main_BusinessUnitDetail"] = businessunit;
 
             //////to comment on publish
             //Session["Theme"] = "Blue";

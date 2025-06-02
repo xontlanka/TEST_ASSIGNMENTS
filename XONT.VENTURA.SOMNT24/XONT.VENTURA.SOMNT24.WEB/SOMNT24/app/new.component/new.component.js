@@ -14,7 +14,7 @@ var http_1 = require("@angular/http");
 var router_1 = require("@angular/router");
 var xont_ventura_services_1 = require("xont-ventura-services");
 var returntype_service_1 = require("../returntype.service");
-var NewComponent = (function () {
+var NewComponent = /** @class */ (function () {
     function NewComponent(route, http, router, commonService, returnTypeService, datetimeService) {
         var _this = this;
         this.route = route;
@@ -210,31 +210,31 @@ var NewComponent = (function () {
     NewComponent.prototype.btnClose_OnClick = function () {
         this.goBack();
     };
+    __decorate([
+        core_1.ViewChild('msgPrompt'),
+        __metadata("design:type", Object)
+    ], NewComponent.prototype, "msgPrompt", void 0);
+    __decorate([
+        core_1.ViewChild('msgAlert'),
+        __metadata("design:type", Object)
+    ], NewComponent.prototype, "msgAlert", void 0);
+    __decorate([
+        core_1.ViewChild('lpmtModule'),
+        __metadata("design:type", Object)
+    ], NewComponent.prototype, "lpmtModule", void 0);
+    __decorate([
+        core_1.ViewChild('lpmtReturnCategory'),
+        __metadata("design:type", Object)
+    ], NewComponent.prototype, "lpmtReturnCategory", void 0);
+    NewComponent = __decorate([
+        core_1.Component({
+            selector: 'my-new',
+            templateUrl: './app/new.component/new.component.html',
+            providers: [returntype_service_1.ReturnTypeService]
+        }),
+        __metadata("design:paramtypes", [router_1.ActivatedRoute, http_1.Http, router_1.Router, xont_ventura_services_1.CommonService, returntype_service_1.ReturnTypeService, xont_ventura_services_1.DatetimeService])
+    ], NewComponent);
     return NewComponent;
 }());
-__decorate([
-    core_1.ViewChild('msgPrompt'),
-    __metadata("design:type", Object)
-], NewComponent.prototype, "msgPrompt", void 0);
-__decorate([
-    core_1.ViewChild('msgAlert'),
-    __metadata("design:type", Object)
-], NewComponent.prototype, "msgAlert", void 0);
-__decorate([
-    core_1.ViewChild('lpmtModule'),
-    __metadata("design:type", Object)
-], NewComponent.prototype, "lpmtModule", void 0);
-__decorate([
-    core_1.ViewChild('lpmtReturnCategory'),
-    __metadata("design:type", Object)
-], NewComponent.prototype, "lpmtReturnCategory", void 0);
-NewComponent = __decorate([
-    core_1.Component({
-        selector: 'my-new',
-        templateUrl: './app/new.component/new.component.html',
-        providers: [returntype_service_1.ReturnTypeService]
-    }),
-    __metadata("design:paramtypes", [router_1.ActivatedRoute, http_1.Http, router_1.Router, xont_ventura_services_1.CommonService, returntype_service_1.ReturnTypeService, xont_ventura_services_1.DatetimeService])
-], NewComponent);
 exports.NewComponent = NewComponent;
 //# sourceMappingURL=new.component.js.map

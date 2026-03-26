@@ -22,12 +22,12 @@ namespace XONT.VENTURA.SOMNT24
         protected void Session_Start(object sender, EventArgs e)
         {
             /////to comment on publish
-            //Session["Theme"] = "Blue";
-            //Session["Main_Language"] = LanguageChange.Language.English;
-            //User _user = new User { UserName = "demo2", PowerUser = "1", BusinessUnit = "XONT", UserLevelGroup = "USER" };
-            //Session["Main_UserName"] = "demo2";
-            //Session["Main_LoginUser"] = _user;
-            //Session["Main_BusinessUnit"] = "XONT";
+            Session["Theme"] = "Blue";
+            Session["Main_Language"] = LanguageChange.Language.English;
+            User _user = new User { UserName = "xontadmin", PowerUser = "1", BusinessUnit = "LUCK", UserLevelGroup = "USER" };
+            Session["Main_UserName"] = "xontadmin";
+            Session["Main_LoginUser"] = _user;
+            Session["Main_BusinessUnit"] = "LUCK";
 
             //BusinessUnit businessunit = new BusinessUnit { BusinessUnitName = "XONT", AddressLine1 = "No55", AddressLine2 = "33", AddressLine3 = "Lane", AddressLine4 = "Lane" };
             //Session["Main_BusinessUnitDetail"] = businessunit;
